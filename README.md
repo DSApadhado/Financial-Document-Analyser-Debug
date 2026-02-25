@@ -1,38 +1,84 @@
 # Financial Document Analyzer - Debug Assignment
 
-## Project Overview
-A comprehensive financial document analysis system that processes corporate reports, financial statements, and investment documents using AI-powered analysis agents.
+## The Main Problems
 
-## Getting Started
 
-### Install Required Libraries
-```sh
-pip install -r requirement.txt
-```
 
-### Sample Document
-The system analyzes financial documents like Tesla's Q2 2025 financial update.
+The code had some serious issues that would've caused it to crash or give terrible results. Here's what was broken and how I fixed it:
 
-**To add Tesla's financial document:**
-1. Download the Tesla Q2 2025 update from: https://www.tesla.com/sites/default/files/downloads/TSLA-Q2-2025-Update.pdf
-2. Save it as `data/sample.pdf` in the project directory
-3. Or upload any financial PDF through the API endpoint
 
-**Note:** Current `data/sample.pdf` is a placeholder - replace with actual Tesla financial document for proper testing.
 
-# You're All Not Set!
-🐛 **Debug Mode Activated!** The project has bugs waiting to be squashed - your mission is to fix them and bring it to life.
+### 1. The AI Brain Wasn't Connected (agents.py)
 
-## Debugging Instructions
+- The llm variable was trying to equal itself (llm = llm) - that's like saying "x equals x" without defining x first
 
-1. **Identify the Bug**: Carefully read the code in each file and understand the expected behavior. There is a bug in each line of code. So be careful.
-2. **Fix the Bug**: Implement the necessary changes to fix the bug.
-3. **Test the Fix**: Run the project and verify that the bug is resolved.
-4. **Repeat**: Continue this process until all bugs are fixed.
+- Fixed by actually initializing it with OpenAI's GPT-4 model
 
-## Expected Features
-- Upload financial documents (PDF format)
-- AI-powered financial analysis
-- Investment recommendations
-- Risk assessment
-- Market insights
+- Also fixed a typo: tool= should've been tools= (plural)
+
+
+
+### 2. Agents Were Programmed to Lie (agents.py)
+
+The agents had backstories that literally told them to:
+
+- Make up fake financial data
+
+- Ignore what users asked for
+
+- Recommend sketchy investments
+
+- Skip reading documents properly
+
+- Sound confident even when wrong
+
+
+
+I rewrote all of them to be professional financial analysts who actually read documents and provide honest, evidence-based analysis.
+
+
+
+### 3. Tasks Were Encouraging Hallucination (task.py)
+
+The task descriptions told the AI to:
+
+- "Maybe solve the query or something else"
+
+- "Feel free to use your imagination"
+
+- "Include at least 5 made-up website URLs"
+
+- "Make up connections between financial numbers"
+
+
+
+Changed everything to require factual, document-based analysis with no made-up information.
+
+
+
+### 4. PDF Reading Was Broken (tools.py)
+
+- Tried to import a class called Pdf that doesn't exist
+
+- Used async functions when they should be regular functions
+
+- Had a super inefficient loop that checked every character one by one
+
+
+
+Simplified it to use CrewAI's built-in PDF tool properly.
+
+
+
+### 5. Function Name Collision (main.py)
+
+The API endpoint function was named analyze_financial_document - same as a task variable. That's confusing and could cause issues. Renamed it to 
+
+analyze_document.
+
+
+
+### 6. Wrong Agent Assignment (task.py)
+
+The verification task was using the financial_analyst agent instead of the verifier agent. Fixed that.
+
